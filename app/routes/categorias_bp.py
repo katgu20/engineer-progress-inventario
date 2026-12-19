@@ -2,7 +2,7 @@ from flask import Blueprint, render_template, request, redirect, url_for, flash
 from app.routes.auth_bp import login_required
 from app.dao.categoria_dao import CategoriaDAO
 from app.models import Categoria
-
+from app.extensions import db
 categorias_bp = Blueprint("categorias", __name__)
 
 
@@ -45,11 +45,14 @@ def editar(categoria_id: int):
             flash("El nombre es obligatorio.", "danger")
             return render_template("categorias/form.html", categoria=categoria)
         categoria.nombre = nombre
-        categoria.descripcion = request.form.get("descripcion", "").strip()
-        CategoriaDAO.guardar(categoria)
-        flash("Categoría actualizada.", "success")
-        return redirect(url_for("categorias.listar"))
-    return render_template("categorias/form.html", categoria=categoria)
+        categoria.descripcion = request.form.get("descripcion", "").strip() 
+        try:
+            CategoriaDAO.guardar(categoria)
+        except Exception:
+            db.session.rollback()
+            flash("Ya existe otra categoria con ese nombre.", "danger")
+            return render_template("categorias/form.html", categoria=categoria)
+        flash("Categoria actualizada.", "success")
 
 
 @categorias_bp.route("/<int:categoria_id>/eliminar", methods=["POST"])

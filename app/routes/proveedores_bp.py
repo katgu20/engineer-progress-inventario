@@ -2,7 +2,7 @@ from flask import Blueprint, render_template, request, redirect, url_for, flash
 from app.routes.auth_bp import login_required
 from app.dao.proveedor_dao import ProveedorDAO
 from app.models import Proveedor
-
+from app.extensions import db
 proveedores_bp = Blueprint("proveedores", __name__)
 
 
@@ -55,7 +55,12 @@ def editar(proveedor_id: int):
         proveedor.telefono = request.form.get("telefono", "").strip()
         proveedor.email = request.form.get("email", "").strip()
         proveedor.direccion = request.form.get("direccion", "").strip()
-        ProveedorDAO.guardar(proveedor)
+        try:
+            ProveedorDAO.guardar(proveedor)
+        except Exception: 
+            db.session.rollback()
+            flash("Ya existe otro proveedor con ese nombre.", "danger")
+            return render_template("proveedores/form.html", proveedor=proveedor)
         flash("Proveedor actualizado.", "success")
         return redirect(url_for("proveedores.listar"))
     return render_template("proveedores/form.html", proveedor=proveedor)
