@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2 class="mb-3">{{ 'Editar' if insumo else 'Nuevo' }} Insumo TI</h2>
+<form method="POST" class="card p-4 shadow-sm col-lg-8">
+  <div class="row g-3 mb-3">
+    <div class="col-md-4">
+      <label class="form-label">SKU</label>
+      <input type="text" name="codigo_sku" value="{{ insumo.codigo_sku if insumo else '' }}" class="form-control" required />
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Marca</label>
+      <input type="text" name="marca" value="{{ insumo.marca if insumo else '' }}" class="form-control" required />
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Modelo</label>
+      <input type="text" name="modelo" value="{{ insumo.modelo if insumo else '' }}" class="form-control" required />
+    </div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Nombre</label>
+    <input type="text" name="nombre" value="{{ insumo.nombre if insumo else '' }}" class="form-control" required />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Descripción</label>
+    <textarea name="descripcion" class="form-control" rows="2">{{ insumo.descripcion if insumo else '' }}</textarea>
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <label class="form-label">Categoría</label>
+      <select name="categoria_id" class="form-select" required>
+        {% for c in categorias %}
+          <option value="{{ c.id }}" {% if insumo and insumo.categoria_id == c.id %}selected{% endif %}>{{ c.nombre }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Proveedor</label>
+      <select name="proveedor_id" class="form-select" required>
+        {% for p in proveedores %}
+          <option value="{{ p.id }}" {% if insumo and insumo.proveedor_id == p.id %}selected{% endif %}>{{ p.nombre }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-md-3">
+      <label class="form-label">Precio (₲)</label>
+      <input type="number" step="1" min="0" name="precio_gs" value="{{ insumo.precio_gs|int if insumo else 0 }}" class="form-control" required />
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Stock</label>
+      <input type="number" min="0" name="stock" value="{{ insumo.stock if insumo else 0 }}" class="form-control" required />
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Stock mínimo</label>
+      <input type="number" min="0" name="stock_minimo" value="{{ insumo.stock_minimo if insumo else 3 }}" class="form-control" required />
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Ubicación</label>
+      <input type="text" name="ubicacion" value="{{ insumo.ubicacion if insumo else 'Depósito Central' }}" class="form-control" />
+    </div>
+  </div>
+  <div class="form-check mb-3">
+    <input class="form-check-input" type="checkbox" name="activo" id="activo" {% if not insumo or insumo.activo %}checked{% endif %} />
+    <label class="form-check-label" for="activo">Insumo activo</label>
+  </div>
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="{{ url_for('insumos.listar') }}" class="btn btn-outline-secondary">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

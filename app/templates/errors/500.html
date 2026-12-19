@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="text-center py-5">
+  <h1 class="display-4">500</h1>
+  <p class="lead">Ocurrió un error interno en el servidor.</p>
+  <a href="{{ url_for('main.dashboard') }}" class="btn btn-primary">Volver al inicio</a>
+</div>
+{% endblock %}
