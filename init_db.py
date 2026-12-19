@@ -9,9 +9,9 @@ app = create_app()
 with app.app_context():
     db.create_all()
 
-    if not db.session.query(Usuario).filter_by(username="kgutierrez").first():
+    if not db.session.query(Usuario).filter_by(username="admin").first():
         admin = Usuario(
-            username="kgutierrez",
+            username="admin",
             email="katymica1@gmail.com",
             password_hash=generate_password_hash("Admin123!"),
             rol="admin",
