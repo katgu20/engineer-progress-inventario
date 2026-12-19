@@ -4,15 +4,15 @@ from app import create_app
 from app.extensions import db
 from app.models import Usuario, Categoria, Proveedor, InsumoTI
 
-app = create_app()
+app = create_app() 
 
 with app.app_context():
     db.create_all()
 
-    if not db.session.query(Usuario).filter_by(username="admin").first():
+    if not db.session.query(Usuario).filter_by(username="kgutierrez").first():
         admin = Usuario(
-            username="admin",
-            email="admin@engineerprogress.local",
+            username="kgutierrez",
+            email="katymica1@gmail.com",
             password_hash=generate_password_hash("Admin123!"),
             rol="admin",
         )
