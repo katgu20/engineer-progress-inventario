@@ -25,6 +25,7 @@ def login():
             session["usuario_id"] = usuario.id
             session["username"] = usuario.username
             session["rol"] = usuario.rol
+            session.permanent = True
             flash(f"Bienvenido/a, {usuario.username}.", "success")
             return redirect(url_for("main.dashboard"))
         flash("Usuario o contraseña incorrectos.", "danger")

@@ -12,7 +12,7 @@ with app.app_context():
     if not db.session.query(Usuario).filter_by(username="admin").first():
         admin = Usuario(
             username="admin",
-            email="katymica1@gmail.com",
+            email="kgutierrez@ep.com",
             password_hash=generate_password_hash("Admin123!"),
             rol="admin",
         )
